@@ -1,0 +1,34 @@
+{
+	"node": "n8n-nodes-decision-models.decisionModel",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Utility", "Analytics", "Development"],
+	"alias": [
+		"decision",
+		"decide",
+		"classify",
+		"classification",
+		"score",
+		"rubric",
+		"yes/no",
+		"noul",
+		"choice",
+		"system one",
+		"systemone",
+		"jev",
+		"jeff",
+		"typesafe"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://www.npmjs.com/package/n8n-nodes-decision-models#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://docs.typesafe.ai"
+			}
+		]
+	}
+}

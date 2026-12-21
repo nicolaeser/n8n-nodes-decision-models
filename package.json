@@ -1,0 +1,88 @@
+{
+	"name": "n8n-nodes-decision-models",
+	"version": "0.1.0",
+	"description": "Ask yes/no questions, classify and score with TypeSafe Jev, Jeff-1 and compatible System One decision models in n8n. Returns typed JSON.",
+	"license": "MIT",
+	"homepage": "https://github.com/nicolaeser/n8n-nodes-decision-models#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/nicolaeser/n8n-nodes-decision-models.git"
+	},
+	"bugs": {
+		"url": "https://github.com/nicolaeser/n8n-nodes-decision-models/issues"
+	},
+	"keywords": [
+		"n8n-community-node-package",
+		"decision-model",
+		"system-one",
+		"jev",
+		"typesafe",
+		"jeff",
+		"classification",
+		"scoring"
+	],
+	"author": {
+		"name": "Nico Laeser",
+		"email": "nicolaeser@icloud.com",
+		"url": "https://github.com/nicolaeser"
+	},
+	"publishConfig": {
+		"access": "public"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "release-it",
+		"prepublishOnly": "n8n-node prerelease",
+		"typecheck": "tsc --noEmit --incremental false",
+		"test": "npm run build && node --test test/*.test.mjs",
+		"test:n8n": "node test/n8n-smoke.mjs"
+	},
+	"release-it": {
+		"git": {
+			"requireBranch": [
+				"master",
+				"main"
+			],
+			"requireCleanWorkingDir": true,
+			"requireUpstream": true,
+			"requireCommits": true,
+			"tagName": "${version}"
+		},
+		"hooks": {
+			"before:init": "npm run lint && npm test"
+		},
+		"npm": {
+			"publish": false
+		}
+	},
+	"files": [
+		"dist/credentials/*.js",
+		"dist/icons/*.svg",
+		"dist/nodes/**/*.js",
+		"dist/nodes/**/*.node.json"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/DecisionModelApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/DecisionModel/DecisionModel.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.6.5",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

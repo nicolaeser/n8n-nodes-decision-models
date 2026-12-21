@@ -1,0 +1,36 @@
+name: Publish
+
+on:
+  push:
+    tags: ['*.*.*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Verify release tag and source repository
+        run: |
+          test "$GITHUB_REF_NAME" = "$(node -p "require('./package.json').version")"
+          test "git+$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" = "$(node -p "require('./package.json').repository.url")"
+      - run: npm ci
+      - run: npm test
+      - run: npm run test:n8n
+      - name: Publish with npm provenance
+        # The n8n CLI rechecks lint and build, then uses OIDC or a configured npm token.
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+          fi
+          npm exec -- n8n-node release
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
