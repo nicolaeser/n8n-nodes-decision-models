@@ -119,7 +119,7 @@ npm run test:n8n  # run the packed node in a real n8n container
 
 ## Release
 
-GitHub Actions publishes to npm with provenance, which n8n requires for verified community nodes. Set up [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `publish.yml`, or add an `NPM_TOKEN` repository secret. Update `CHANGELOG.md`, then run `npm run release` on a clean `main` or `master` branch. Pushing the version tag, for example `0.1.0`, starts the publish workflow.
+GitHub Actions publishes to npm with provenance, which n8n requires for verified community nodes. Set up [npm trusted publishing](https://docs.npmjs.com/trusted-publishers/) for `publish.yml`, or add an `NPM_TOKEN` secret to the `main` environment. Update `CHANGELOG.md`, then run `npm run release` on a clean `main` or `master` branch. Pushing the version tag, for example `0.1.0`, starts the publish workflow.
 
 ## Credits
 

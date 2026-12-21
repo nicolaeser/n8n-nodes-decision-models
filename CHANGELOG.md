@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-21)
 
 - Added the Decision Model node with yes/no probabilities, classification, rubric scoring and multiple questions in one request. The node also works as an AI agent tool.
 - Added TypeSafe Jev, Jeff-1 and custom System One credentials, model discovery and manual model IDs.
